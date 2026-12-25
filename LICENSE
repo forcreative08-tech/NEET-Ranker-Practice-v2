@@ -1,0 +1,92 @@
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 forcreative08-tech.
+All Rights Reserved.
+
+1. EXCLUSIVE OWNERSHIP
+This software project ("NEET Ranker"), including but not limited to its source code,
+architecture, system design, user interface, layouts, stylesheets, scripts, database
+schemas, workflows, logic, and all built-in features—including the Tabbed Name-Only
+Sign-In & Profile Creation System, Browser-Isolated RAM Session Architecture,
+Monotonic Server-Synced Network Clock, Customizable Live Exam Countdown Timer,
+Rounded-Square Preparation Tracker Heatmap with Single-Line Year/Month & Custom
+Date-Range Filtering, Merged Compact Timeline Progress Strip, 3-Tier Daily
+Productivity Classifier (Nothing Done, Medium, Very Productive), Zero-Deletion
+Daily Task Planner with Archive/Restore History, Instant Name-Only Student Linking,
+Profile-Exclusive Rankings & Progress Leaderboard, Read-Only Student Timeline
+Inspector, One-Click Timeline Cloner with Local Overrides, 14-Day Daily Study-Time
+Comparison Bar Graph, IntersectionObserver Smart Study Timer (Lecture & Notes Only),
+Live Study Sessions (Start, Open, Delete) with RAM-Speed Live Activity Presence,
+Independent Live Lecture Frame with Manual Video Removal & Fullscreen, No-Cap
+Chunked PDF Co-Revision Notes Desk with Searchable Alphabetical (A–Z) Drive Library
+& Manual PDF Removal, Native Web Crypto End-to-End Encrypted (ECDH P-256 +
+AES-256-GCM) Zero-Storage Ephemeral "Ask Doubt from AI" Interface with Screen-Visible
+Auto-Disappearing Timers (30s / 1m) & Retain/Default/Wipe Controls, Private
+ScriptProperties-Backed Admin Profile Manager with Permanent Full-Data Wipeout, and
+the Serverless Google Apps Script, Google Sheets & Google Drive Backend (collectively,
+the "Software" and "Resources")—are the sole and exclusive proprietary property of
+forcreative08-tech ("Owner").
+
+2. THIRD-PARTY OPEN-SOURCE COMPONENT EXCLUSION
+The Software bundles unmodified distribution files of Mozilla PDF.js inside the
+`vendor/pdfjs/` directory solely for in-browser PDF canvas rendering. Mozilla PDF.js
+is an independent third-party open-source library licensed under the Apache License,
+Version 2.0 (see `vendor/pdfjs/LICENSE`). Nothing in this LICENSE claims ownership
+over Mozilla PDF.js or restricts any rights granted under its Apache-2.0 license.
+All proprietary rights in Section 1 apply strictly to NEET Ranker's original code,
+design, workflows, and integration.
+
+3. NO GRANT OF LICENSE OR RIGHTS
+Except as strictly required by the GitHub Terms of Service for viewing a public
+repository, NO license, right, title, or interest—express, implied, by estoppel,
+or otherwise—is granted to any individual, organization, or entity.
+
+4. STRICTLY PROHIBITED ACTIONS
+Without the prior, express, written permission of forcreative08-tech, you are
+strictly prohibited from:
+  (a) Copying, duplicating, cloning for reuse, or reproducing any part of the
+      Software, its source code, or its unique features and workflows;
+  (b) Modifying, adapting, translating, reverse-engineering, or creating
+      derivative works based on the Software or any of its components;
+  (c) Publishing, redistributing, mirroring, re-hosting, deploying, or making
+      the Software or any modified version available to the public or any third
+      party;
+  (d) Selling, licensing, sublicensing, renting, leasing, or using the Software
+      or any of its features for any commercial, institutional, coaching, or
+      monetized purpose;
+  (e) Removing, altering, or obscuring this LICENSE file, the DISCLAIMER.md file,
+      third-party license notices, or any ownership and copyright notices
+      associated with the Software.
+
+5. PERSONAL STUDY ACCESS ONLY
+Accessing the hosted web application (when live) solely to plan preparation tasks,
+revise notes, or track personal, non-commercial study progress does not transfer
+any ownership rights, intellectual property rights, or permission to copy, extract,
+or reuse the Software or its features.
+
+6. RESERVATION OF RIGHTS
+All rights not expressly granted herein are strictly and exclusively reserved
+by forcreative08-tech. Unauthorized copying, extraction, redistribution, or
+commercial exploitation of this Software or its features constitutes a violation
+of the Owner's rights.
+
+7. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+THE SOFTWARE IS PROVIDED STRICTLY "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY
+OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, RELIABILITY,
+AVAILABILITY, OR NON-INFRINGEMENT.
+
+IN NO EVENT SHALL forcreative08-tech BE LIABLE FOR ANY CLAIM, DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, WITHOUT
+LIMITATION, LOSS OF DATA, LOSS OF STUDY PROGRESS, LOST TASKS OR UPLOADED FILES,
+ADMIN PROFILE WIPEOUTS, EPHEMERAL MESSAGE EXPIRATION, EXAM PREPARATION OUTCOMES,
+INTERRUPTION OF ACCESS, OR TECHNICAL MALFUNCTIONS) ARISING OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR INABILITY TO USE THE SOFTWARE, EVEN
+IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. USE OF THIS SOFTWARE IS ENTIRELY
+AT YOUR OWN RISK.
+
+8. INCORPORATION OF DISCLAIMER
+This LICENSE must be read together with the accompanying DISCLAIMER.md file
+included in this repository. By accessing, viewing, or interacting with this
+repository or its hosted application, you acknowledge and agree to all terms in
+both this LICENSE and DISCLAIMER.md.

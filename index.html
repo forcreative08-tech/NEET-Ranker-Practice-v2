@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
+  <title>NEET Ranker — Preparation &amp; Live Revision Workspace</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       1. TABBED ENTRY GATE (SIGN IN / CREATE PROFILE + ADMIN PASSKEY)
+       ====================================================================== -->
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark brand-mark--lg" aria-hidden="true">
+          <svg viewBox="0 0 28 20" width="28" height="20" fill="none">
+            <rect width="28" height="20" rx="5" fill="#FF0000" />
+            <polygon points="11,5.5 20,10 11,14.5" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <div class="auth-brand-text">
+          <h1 id="auth-title" class="auth-title">NEET Ranker</h1>
+          <p class="auth-subtitle">Preparation tracker &amp; live revision workspace</p>
+        </div>
+      </div>
+
+      <div class="auth-mode-tabs" role="tablist" aria-label="Profile access mode">
+        <button id="auth-tab-login" type="button" class="auth-tab is-active" role="tab" aria-selected="true">
+          Sign In
+        </button>
+        <button id="auth-tab-create" type="button" class="auth-tab" role="tab" aria-selected="false">
+          Create Profile
+        </button>
+      </div>
+
+      <form id="auth-form" class="auth-form" autocomplete="off" novalidate>
+        <div class="field-group">
+          <label for="auth-name-input" class="field-label">Profile Name</label>
+          <input
+            id="auth-name-input"
+            type="text"
+            class="text-input text-input--lg"
+            placeholder="Enter your profile name"
+            minlength="2"
+            maxlength="40"
+            required
+          />
+          <p id="auth-mode-hint" class="field-hint">Type your saved profile name to restore all tasks, progress, and study logs.</p>
+        </div>
+
+        <!-- Appears dynamically only if an Admin Profile requires passkey verification -->
+        <div id="auth-admin-passkey-wrap" class="field-group is-hidden">
+          <label for="auth-admin-passkey" class="field-label">Admin Passkey</label>
+          <input
+            id="auth-admin-passkey"
+            type="password"
+            class="text-input"
+            placeholder="Enter private Admin passkey"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Visible only in Create Profile tab -->
+        <div id="auth-create-fields" class="auth-optional-grid is-hidden">
+          <div class="field-group">
+            <label for="auth-exam-input" class="field-label">Target Exam</label>
+            <input
+              id="auth-exam-input"
+              type="text"
+              class="text-input"
+              value="NEET 2027"
+              maxlength="60"
+              placeholder="e.g., NEET 2027"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="auth-target-datetime" class="field-label">Countdown End Date &amp; Time</label>
+            <input
+              id="auth-target-datetime"
+              type="datetime-local"
+              class="text-input"
+            />
+          </div>
+        </div>
+
+        <div id="auth-error" class="alert-banner alert-banner--error is-hidden" role="alert"></div>
+
+        <button id="auth-submit-btn" type="submit" class="btn btn--primary btn--full btn--lg">
+          Sign In
+        </button>
+
+        <div class="auth-security-note">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M10 2L4 4.5V9.5C4 13.6 6.6 17.3 10 18.5C13.4 17.3 16 13.6 16 9.5V4.5L10 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M7.5 10.2L9.2 11.9L12.8 8.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Browser-isolated session: zero data stored on your device. No email, phone number, or password needed for student profiles.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. MAIN APPLICATION SHELL (2-ROW HEADER)
+       ====================================================================== -->
+  <div id="app-shell" class="app-shell is-hidden">
+    <header class="topbar" role="banner">
+      <!-- ROW 1: Brand Lockup on Left, Profile Avatar Circle Horizontally Across on Right -->
+      <div class="topbar-row-primary">
+        <div class="topbar-brand-group">
+          <a href="#workspace" id="brand-home-link" class="brand-lockup" aria-label="NEET Ranker Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 28 20" width="28" height="20" fill="none">
+                <rect width="28" height="20" rx="5" fill="#FF0000" />
+                <polygon points="11,5.5 20,10 11,14.5" fill="#FFFFFF" />
+              </svg>
+            </span>
+            <span class="brand-name">NEET Ranker</span>
+            <span class="brand-region">IN</span>
+          </a>
+          <span id="topbar-exam-pill" class="pill pill--subtle topbar-exam-pill">NEET 2027</span>
+          <span id="topbar-admin-badge" class="pill pill--admin is-hidden">ADMIN</span>
+        </div>
+
+        <div class="topbar-profile-group">
+          <button
+            id="nav-profile-avatar-btn"
+            type="button"
+            class="profile-avatar-trigger"
+            title="Open Profile, Students &amp; Rankings"
+            aria-label="Open Profile, Students and Rankings"
+          >
+            <span id="topbar-user-avatar" class="avatar-circle" aria-hidden="true">S</span>
+            <span id="topbar-user-name" class="user-menu-name">Student</span>
+          </button>
+
+          <button id="topbar-logout-btn" type="button" class="btn btn--ghost btn--xs" title="Clear browser RAM and switch profile">
+            Switch
+          </button>
+        </div>
+      </div>
+
+      <!-- ROW 2: Workspace + Doubt Notification Icon + Study Session Pill (One Horizontal Row) -->
+      <nav class="topbar-row-secondary" aria-label="Primary Workspace Controls">
+        <button id="nav-workspace-btn" type="button" class="nav-pill is-active">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <rect x="2.5" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+            <rect x="11.5" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+            <rect x="2.5" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+            <rect x="11.5" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <span>Workspace</span>
+        </button>
+
+        <button id="nav-doubt-queue-btn" type="button" class="icon-pill-btn" title="Open Session Doubt Queue" aria-label="Session Doubt Queue">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+            <path d="M4 4.5H16C16.8 4.5 17.5 5.2 17.5 6V12.5C17.5 13.3 16.8 14 16 14H8L4.5 17V14H4C3.2 14 2.5 13.3 2.5 12.5V6C2.5 5.2 3.2 4.5 4 4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M7.2 8.8H12.8M7.2 11H10.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span id="doubt-queue-badge" class="badge-counter is-hidden">0</span>
+        </button>
+
+        <button id="topbar-session-btn" type="button" class="session-status-pill" aria-label="Study Session Status">
+          <span id="topbar-session-dot" class="status-dot status-dot--offline" aria-hidden="true"></span>
+          <span id="topbar-session-label" class="session-status-text">Study Session · Inactive</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ====================================================================
+         VIEW A: MAIN WORKSPACE (STREAMING 2-COLUMN LAYOUT)
+         ==================================================================== -->
+    <main id="view-workspace" class="workspace-container">
+      <!-- LEFT PRIMARY COLUMN -->
+      <div class="workspace-main">
+
+        <!-- A1. LIVE NETWORK CLOCK (DESKTOP ONLY) + CUSTOM EXAM COUNTDOWN -->
+        <section class="surface-card clock-countdown-card" aria-label="Clock and Exam Countdown">
+          <div id="clock-block" class="clock-block">
+            <div class="clock-eyebrow">
+              <span id="clock-sync-dot" class="status-dot status-dot--synced" aria-hidden="true"></span>
+              <span id="clock-sync-status">Network Time Synced</span>
+            </div>
+            <div id="live-clock-time" class="clock-time">--:--:--</div>
+            <div id="live-clock-date" class="clock-date">Synchronizing server clock...</div>
+          </div>
+
+          <div class="countdown-divider" aria-hidden="true"></div>
+
+          <div class="countdown-block">
+            <div class="countdown-header">
+              <div>
+                <span class="countdown-eyebrow">Countdown to</span>
+                <strong id="countdown-exam-label" class="countdown-exam-title">NEET 2027</strong>
+              </div>
+              <button id="btn-open-countdown-modal" type="button" class="btn btn--subtle btn--xs">
+                Set Date &amp; Time
+              </button>
+            </div>
+
+            <div id="countdown-grid" class="countdown-grid" aria-live="off">
+              <div class="cd-unit">
+                <span id="cd-days" class="cd-value">--</span>
+                <span class="cd-label">Days</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-unit">
+                <span id="cd-hours" class="cd-value">--</span>
+                <span class="cd-label">Hours</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-unit">
+                <span id="cd-mins" class="cd-value">--</span>
+                <span class="cd-label">Min</span>
+              </div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-unit">
+                <span id="cd-secs" class="cd-value">--</span>
+                <span class="cd-label">Sec</span>
+              </div>
+            </div>
+            <p id="countdown-target-caption" class="countdown-caption">Set your target exam date &amp; time to begin the live countdown.</p>
+          </div>
+        </section>
+
+        <!-- A2. PREPARATION TRACKER + MERGED TIMELINE PROGRESS + DAILY PLANNER -->
+        <section class="surface-card heatmap-card" aria-labelledby="heatmap-heading">
+          <div class="heatmap-header-row">
+            <div class="card-title-group">
+              <h2 id="heatmap-heading" class="card-title">Preparation Tracker</h2>
+              <span id="heatmap-range-badge" class="pill pill--subtle">Dec 1, 2026 – Mar 31, 2027</span>
+            </div>
+
+            <!-- Single-Line Horizontal Controls (Stays 1 Horizontal Line on Mobile) -->
+            <div class="heatmap-controls-bar">
+              <label class="sr-only" for="heatmap-year-select">Select Year</label>
+              <select id="heatmap-year-select" class="select-pill select-pill--compact" aria-label="Filter by Year">
+                <option value="ALL">All Yrs</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+              </select>
+
+              <label class="sr-only" for="heatmap-month-select">Select Month</label>
+              <select id="heatmap-month-select" class="select-pill select-pill--compact" aria-label="Filter by Month">
+                <option value="ALL">All Mos</option>
+                <option value="01">Jan</option>
+                <option value="02">Feb</option>
+                <option value="03">Mar</option>
+                <option value="04">Apr</option>
+                <option value="05">May</option>
+                <option value="06">Jun</option>
+                <option value="07">Jul</option>
+                <option value="08">Aug</option>
+                <option value="09">Sep</option>
+                <option value="10">Oct</option>
+                <option value="11">Nov</option>
+                <option value="12">Dec</option>
+              </select>
+
+              <button id="btn-toggle-range-editor" type="button" class="btn btn--subtle btn--xs heatmap-range-btn">
+                Range
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Custom Timeline Range Editor -->
+          <form id="range-editor-form" class="inline-range-bar is-hidden" novalidate>
+            <div class="inline-range-field">
+              <label for="range-start-input" class="mini-label">Start Date</label>
+              <input id="range-start-input" type="date" class="text-input text-input--sm" required />
+            </div>
+            <div class="inline-range-field">
+              <label for="range-end-input" class="mini-label">End Date</label>
+              <input id="range-end-input" type="date" class="text-input text-input--sm" required />
+            </div>
+            <button id="btn-apply-range" type="submit" class="btn btn--primary btn--sm">Save Range</button>
+            <button id="btn-cancel-range" type="button" class="btn btn--ghost btn--sm">Cancel</button>
+          </form>
+
+          <!-- Merged Compact Timeline Progress Strip -->
+          <div class="merged-progress-strip" aria-label="Timeline Progress Summary">
+            <div class="merged-progress-top">
+              <div class="merged-progress-metric">
+                <span class="mini-label">Timeline Progress</span>
+                <span id="overall-progress-subtext" class="progress-inline-sub">0 of 0 tasks completed</span>
+              </div>
+              <strong id="overall-progress-pct" class="progress-big-pct">0%</strong>
+            </div>
+
+            <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-aria">
+              <div id="overall-progress-bar" class="progress-bar-fill"></div>
+            </div>
+
+            <div class="merged-progress-bottom">
+              <div class="tier-pills-row" aria-label="Three-part daily productivity counts">
+                <span class="tier-mini-pill">
+                  <span class="tier-dot tier-dot--blank" aria-hidden="true"></span>
+                  <span>Blank: <strong id="stat-blank-days">0</strong></span>
+                </span>
+                <span class="tier-mini-pill">
+                  <span class="tier-dot tier-dot--medium" aria-hidden="true"></span>
+                  <span>Medium: <strong id="stat-medium-days">0</strong></span>
+                </span>
+                <span class="tier-mini-pill">
+                  <span class="tier-dot tier-dot--high" aria-hidden="true"></span>
+                  <span>Productive: <strong id="stat-productive-days">0</strong></span>
+                </span>
+              </div>
+
+              <div class="day-score-inline">
+                <span>Day Score: <strong id="day-score-pct">0%</strong></span>
+                <div class="day-score-mini-track" aria-hidden="true">
+                  <div id="day-score-bar" class="micro-progress-fill micro-progress-fill--green"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contribution Grid (Exact Rounded Squares) -->
+          <div id="heatmap-scroll-wrap" class="heatmap-scroll-wrap" tabindex="0" aria-label="Daily preparation contribution grid">
+            <div id="heatmap-grid-root" class="heatmap-grid-root"></div>
+          </div>
+
+          <!-- Compact Legend Only (Unnecessary instructional text removed) -->
+          <div class="heatmap-footer heatmap-footer--end">
+            <div class="heatmap-legend" aria-label="Productivity color key">
+              <span class="legend-item">
+                <span class="legend-box legend-box--blank" aria-hidden="true"></span>
+                <span>Nothing Done</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-box legend-box--medium" aria-hidden="true"></span>
+                <span>Medium</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-box legend-box--high" aria-hidden="true"></span>
+                <span>Very Productive</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Inline Selected-Day Task Editor -->
+          <div id="day-editor-panel" class="day-editor-panel">
+            <div class="day-editor-header">
+              <div>
+                <h3 id="editor-date-title" class="day-editor-title">Select a date</h3>
+                <p id="editor-date-meta" class="day-editor-meta">0 tasks</p>
+              </div>
+              <div class="day-editor-pct-wrap">
+                <span id="editor-day-tier" class="tier-badge tier-badge--blank">Blank</span>
+                <strong id="editor-day-pct" class="day-editor-pct">0%</strong>
+              </div>
+            </div>
+
+            <div class="micro-progress-track" aria-hidden="true">
+              <div id="editor-day-bar" class="micro-progress-fill"></div>
+            </div>
+
+            <form id="add-task-form" class="add-task-form" autocomplete="off" novalidate>
+              <label class="sr-only" for="new-task-input">Add a task for the selected day</label>
+              <input
+                id="new-task-input"
+                type="text"
+                class="text-input"
+                placeholder="Add chapter, NCERT revision, or mock test task..."
+                maxlength="300"
+                required
+              />
+              <button id="btn-add-task" type="submit" class="btn btn--primary">Add Task</button>
+            </form>
+
+            <ul id="editor-task-list" class="task-list" aria-label="Tasks for selected date"></ul>
+
+            <div id="editor-archived-section" class="archived-section is-hidden">
+              <button id="btn-toggle-archived" type="button" class="archived-toggle-btn">
+                <span id="archived-count-label">Archived History (0)</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <ul id="editor-archived-list" class="task-list task-list--archived is-hidden"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- A3. LIVE LECTURE FRAME (INDEPENDENT PLAYBACK + MANUAL REMOVE) -->
+        <section class="surface-card lecture-card" aria-labelledby="lecture-heading">
+          <div class="card-header card-header--wrap">
+            <div class="card-title-group">
+              <h2 id="lecture-heading" class="card-title">Live Lecture Frame</h2>
+              <div id="lecture-live-pill" class="live-presence-pill is-idle" aria-live="polite">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="lecture-live-text">No active Study Session</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <span id="lecture-my-time" class="mono-pill">00:00</span>
+              <button id="btn-remove-lecture" type="button" class="btn btn--danger-subtle btn--xs is-hidden">
+                Remove Video
+              </button>
+              <button id="btn-lecture-fullscreen" type="button" class="btn btn--subtle btn--xs">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+                  <path d="M3 7.5V3H7.5M12.5 3H17V7.5M17 12.5V17H12.5M7.5 17H3V12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Fullscreen</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="lecture-url-form" class="url-bar-form" autocomplete="off" novalidate>
+            <label class="sr-only" for="lecture-url-input">Paste lecture video link</label>
+            <input
+              id="lecture-url-input"
+              type="url"
+              class="text-input"
+              placeholder="Paste any lecture video link here..."
+              required
+            />
+            <button id="btn-load-lecture" type="submit" class="btn btn--primary">Load Lecture</button>
+          </form>
+
+          <div id="lecture-stage" class="lecture-stage">
+            <div id="lecture-stage-overlay" class="stage-live-overlay is-hidden" aria-live="polite">
+              <span class="live-badge">LIVE</span>
+              <span id="lecture-overlay-text" class="stage-overlay-text"></span>
+            </div>
+
+            <div id="lecture-empty-state" class="stage-empty-state">
+              <div class="empty-play-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+                  <circle cx="24" cy="24" r="22" fill="#F2F2F2" stroke="#E5E5E5" stroke-width="1.5" />
+                  <polygon points="19,15 35,24 19,33" fill="#CC0000" />
+                </svg>
+              </div>
+              <p class="empty-state-title">Paste a lecture link above to start watching</p>
+            </div>
+
+            <div id="lecture-player-mount" class="lecture-player-mount is-hidden"></div>
+          </div>
+        </section>
+
+        <!-- A4. NOTES REVISION DESK (NO UPLOAD CAP + SEARCHABLE DRIVE LIBRARY + REMOVE) -->
+        <section class="surface-card pdf-card" aria-labelledby="pdf-heading">
+          <div class="card-header card-header--wrap">
+            <div class="card-title-group">
+              <h2 id="pdf-heading" class="card-title">Notes Revision Desk</h2>
+              <div id="pdf-live-pill" class="live-presence-pill is-idle" aria-live="polite">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="pdf-live-text">Student page status</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <input id="pdf-file-input" type="file" accept="application/pdf,.pdf" class="sr-only" />
+              <button id="btn-upload-pdf" type="button" class="btn btn--primary btn--sm">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                  <path d="M10 13V4M10 4L6.5 7.5M10 4L13.5 7.5M4 14.5V15.5C4 16.1 4.4 16.5 5 16.5H15C15.6 16.5 16 16.1 16 15.5V14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Upload PDF</span>
+              </button>
+              <button id="btn-remove-pdf" type="button" class="btn btn--danger-subtle btn--sm is-hidden">
+                Remove PDF
+              </button>
+              <button id="btn-share-session-code" type="button" class="btn btn--subtle btn--sm">Share Code</button>
+            </div>
+          </div>
+
+          <!-- Searchable Alphabetical (A -> Z) Drive PDF Library Dropdown -->
+          <div id="pdf-library-picker" class="pdf-library-picker">
+            <div class="pdf-search-bar">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" class="search-icon" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              <label class="sr-only" for="pdf-search-input">Search uploaded PDFs alphabetically</label>
+              <input
+                id="pdf-search-input"
+                type="search"
+                class="pdf-search-input"
+                placeholder="Search or select uploaded PDFs (A–Z)..."
+                autocomplete="off"
+                aria-expanded="false"
+                aria-controls="pdf-dropdown-list"
+              />
+              <button id="btn-refresh-pdf-library" type="button" class="btn btn--ghost btn--xs" title="Refresh Drive PDF list">
+                ↻
+              </button>
+            </div>
+
+            <div id="pdf-dropdown-menu" class="pdf-dropdown-menu is-hidden" role="listbox" aria-label="Available uploaded PDFs">
+              <ul id="pdf-dropdown-list" class="pdf-dropdown-list"></ul>
+            </div>
+          </div>
+
+          <!-- Chunked Upload / Stream Progress Bar -->
+          <div id="pdf-transfer-wrap" class="transfer-progress-wrap is-hidden" role="status" aria-live="polite">
+            <div class="transfer-header">
+              <span id="pdf-transfer-label">Uploading PDF...</span>
+              <strong id="pdf-transfer-pct">0%</strong>
+            </div>
+            <div class="micro-progress-track">
+              <div id="pdf-transfer-bar" class="micro-progress-fill micro-progress-fill--accent"></div>
+            </div>
+          </div>
+
+          <!-- PDF Controls Toolbar -->
+          <div class="pdf-toolbar">
+            <div class="pdf-nav-group">
+              <button id="btn-pdf-prev" type="button" class="btn btn--subtle btn--xs" disabled>← Prev</button>
+              <div class="pdf-page-stepper">
+                <span>Page</span>
+                <label class="sr-only" for="pdf-page-input">Page Number</label>
+                <input id="pdf-page-input" type="number" min="1" value="1" class="page-num-input" disabled />
+                <span>of <strong id="pdf-page-total">0</strong></span>
+              </div>
+              <button id="btn-pdf-next" type="button" class="btn btn--subtle btn--xs" disabled>Next →</button>
+            </div>
+
+            <div class="pdf-zoom-group">
+              <button id="btn-pdf-zoom-out" type="button" class="btn btn--ghost btn--xs" aria-label="Zoom out" disabled>−</button>
+              <span id="pdf-zoom-label" class="mono-pill">100%</span>
+              <button id="btn-pdf-zoom-in" type="button" class="btn btn--ghost btn--xs" aria-label="Zoom in" disabled>+</button>
+              <button id="btn-explain-page" type="button" class="btn btn--ai btn--xs" disabled>
+                <span aria-hidden="true">✦</span>
+                <span>Explain This Page</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Independent PDF Canvas Viewport -->
+          <div id="pdf-viewport" class="pdf-viewport">
+            <div id="pdf-empty-state" class="stage-empty-state stage-empty-state--light">
+              <div class="empty-doc-icon" aria-hidden="true">
+                <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+                  <rect x="8" y="5" width="28" height="34" rx="4" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="1.6" />
+                  <path d="M14 15H30M14 21H30M14 27H23" stroke="#909090" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <p class="empty-state-title">No PDF open in workspace</p>
+              <p class="empty-state-sub">Upload a new chapter PDF or pick any saved PDF from the alphabetical search bar above.</p>
+            </div>
+            <canvas id="pdf-canvas" class="pdf-canvas is-hidden" aria-label="PDF document page"></canvas>
+          </div>
+        </section>
+
+        <!-- A5. BOTTOM E2EE EPHEMERAL "ASK DOUBT FROM AI" SECTION -->
+        <section class="surface-card ai-doubt-card" aria-labelledby="ai-doubt-heading">
+          <div class="card-header card-header--wrap">
+            <div class="ai-brand-row">
+              <span class="ai-emblem" aria-hidden="true">✦</span>
+              <div>
+                <div class="card-title-group">
+                  <h2 id="ai-doubt-heading" class="card-title">Ask Doubt from AI</h2>
+                  <span id="ai-e2ee-pill" class="pill pill--e2ee" title="End-to-End Encrypted in browser RAM — never saved on any server">
+                    🔒 E2EE
+                  </span>
+                </div>
+                <p id="ai-mode-hint" class="card-subtitle">Default auto-disappear: 30s (≤4 lines) · 1m (&gt;4 lines) after viewing</p>
+              </div>
+            </div>
+
+            <!-- 3-Control Ephemeral Bar: [✓ Retain] [□ Default Middle] [✕ Wipe All] -->
+            <div class="doubt-control-cluster" role="group" aria-label="Message disappearance controls">
+              <button
+                id="btn-doubt-retain"
+                type="button"
+                class="doubt-ctrl-btn"
+                title="Retain messages in browser RAM (pauses auto-disappear)"
+                aria-label="Retain messages"
+                aria-pressed="false"
+              >
+                ✓
+              </button>
+              <button
+                id="btn-doubt-default"
+                type="button"
+                class="doubt-ctrl-btn is-active"
+                title="Default disappearing timer (30s for ≤4 lines, 1m for >4 lines after seen)"
+                aria-label="Default disappearing time"
+                aria-pressed="true"
+              >
+                □
+              </button>
+              <button
+                id="btn-doubt-wipe"
+                type="button"
+                class="doubt-ctrl-btn doubt-ctrl-btn--danger"
+                title="Instantly wipe entire conversation from screen &amp; memory"
+                aria-label="Wipe entire conversation"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Strictly Anonymized E2EE AI Thread (Zero Student Names Ever Shown) -->
+          <div id="ai-doubt-thread" class="ai-doubt-thread" aria-live="polite">
+            <div class="ai-welcome-bubble">
+              <span class="ai-bot-avatar" aria-hidden="true">🤖</span>
+              <div class="ai-bubble-body">
+                <span class="ai-sender-tag">AI Assistant</span>
+                <p>Ask any Physics, Chemistry, or Biology doubt below — or tap <strong>Explain This Page</strong> while revising notes. Messages are end-to-end encrypted and never saved.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attached Slide / Page Reference Chip -->
+          <div id="ai-page-chip-wrap" class="ai-page-chip-wrap is-hidden">
+            <span class="pill pill--ai">
+              <span id="ai-page-chip-text">Attached: Page 1</span>
+              <button id="btn-clear-page-chip" type="button" class="chip-close-btn" aria-label="Remove attached page">×</button>
+            </span>
+          </div>
+
+          <form id="ai-doubt-form" class="ai-input-bar" autocomplete="off" novalidate>
+            <span class="ai-input-icon" aria-hidden="true">🤖</span>
+            <label class="sr-only" for="ai-doubt-input">Ask a doubt from AI</label>
+            <input
+              id="ai-doubt-input"
+              type="text"
+              class="ai-text-input"
+              placeholder="Ask doubt from AI..."
+              maxlength="1500"
+              required
+            />
+            <button id="btn-send-doubt" type="submit" class="btn btn--primary btn--sm">Ask AI</button>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- RIGHT SIDEBAR RAIL (STREAMLINED: LIVE STUDY SESSIONS & LIVE ACTIVITY ONLY — NO RANKINGS) -->
+      <aside class="workspace-rail" aria-label="Live Study Sessions and Smart Timer">
+
+        <section class="surface-card session-panel-card" aria-labelledby="session-panel-heading">
+          <div class="card-header">
+            <h2 id="session-panel-heading" class="card-title card-title--sm">Live Study Sessions</h2>
+            <span id="rail-session-code-badge" class="mono-pill">Inactive</span>
+          </div>
+
+          <div class="session-quick-actions">
+            <div class="session-btn-pair">
+              <button id="btn-start-session" type="button" class="btn btn--primary btn--sm btn--full">
+                Start Study Session
+              </button>
+              <button id="btn-delete-session" type="button" class="btn btn--danger-subtle btn--sm btn--full is-hidden">
+                Delete Study Session
+              </button>
+            </div>
+
+            <form id="open-session-form" class="open-session-form" autocomplete="off" novalidate>
+              <label class="sr-only" for="open-session-input">Enter Study Session Code</label>
+              <input
+                id="open-session-input"
+                type="text"
+                class="text-input text-input--sm"
+                placeholder="Session code (SS-...)"
+                maxlength="20"
+                required
+              />
+              <button id="btn-open-session-code" type="submit" class="btn btn--subtle btn--sm">Open</button>
+            </form>
+          </div>
+
+          <div class="rail-subsection">
+            <div class="rail-subsection-head">
+              <span>Live Activity</span>
+              <button id="btn-rail-add-student" type="button" class="text-link-btn">+ Add Student</button>
+            </div>
+            <ul id="rail-live-activity-list" class="rail-students-list"></ul>
+          </div>
+
+          <div class="study-timer-strip">
+            <div class="study-timer-meta">
+              <span class="mini-label">Today's Study Time</span>
+              <strong id="rail-today-study-mins" class="study-mins-val">0 min</strong>
+              <span id="rail-timer-state-pill" class="timer-state-caption">Paused · Open Lecture or Notes</span>
+            </div>
+            <button id="btn-toggle-study-timer" type="button" class="btn btn--subtle btn--xs">
+              Pause
+            </button>
+          </div>
+        </section>
+
+      </aside>
+    </main>
+
+    <!-- ====================================================================
+         VIEW B: PROFILE, STUDENTS, RANKINGS, STUDY GRAPH & ADMIN PANEL
+         ==================================================================== -->
+    <main id="view-profile" class="profile-container is-hidden">
+      <div class="profile-top-bar">
+        <div>
+          <h1 id="prof-name-heading" class="page-heading">Student Profile</h1>
+          <p class="page-subheading">Manage exam countdown, add students by name, view rankings, and compare daily study time.</p>
+        </div>
+        <button id="btn-back-to-workspace" type="button" class="btn btn--subtle">← Back to Workspace</button>
+      </div>
+
+      <div class="profile-grid">
+        <!-- P1. PROFILE & EXAM COUNTDOWN SETTINGS -->
+        <section class="surface-card" aria-labelledby="prof-settings-heading">
+          <div class="card-header">
+            <h2 id="prof-settings-heading" class="card-title">Exam &amp; Timeline Settings</h2>
+          </div>
+
+          <form id="profile-settings-form" class="stacked-form" autocomplete="off" novalidate>
+            <div class="field-group">
+              <label for="prof-exam-input" class="field-label">Preparing For (Exam Name)</label>
+              <input id="prof-exam-input" type="text" class="text-input" maxlength="60" required />
+            </div>
+
+            <div class="field-group">
+              <label for="prof-target-datetime" class="field-label">Countdown Target Date &amp; Time</label>
+              <input id="prof-target-datetime" type="datetime-local" class="text-input" />
+            </div>
+
+            <div class="two-col-fields">
+              <div class="field-group">
+                <label for="prof-range-start" class="field-label">Tracker Start Date</label>
+                <input id="prof-range-start" type="date" class="text-input" required />
+              </div>
+              <div class="field-group">
+                <label for="prof-range-end" class="field-label">Tracker End Date</label>
+                <input id="prof-range-end" type="date" class="text-input" required />
+              </div>
+            </div>
+
+            <button id="btn-save-profile" type="submit" class="btn btn--primary">Save Settings</button>
+          </form>
+        </section>
+
+        <!-- P2. INSTANT NAME-ONLY STUDENT ADD + LIST -->
+        <section class="surface-card" aria-labelledby="prof-students-heading">
+          <div class="card-header">
+            <h2 id="prof-students-heading" class="card-title">Students (Name Only)</h2>
+            <span id="prof-students-count" class="pill pill--subtle">0 Students</span>
+          </div>
+
+          <form id="add-student-form" class="url-bar-form" autocomplete="off" novalidate>
+            <label class="sr-only" for="add-student-input">Student's Profile Name</label>
+            <input
+              id="add-student-input"
+              type="text"
+              class="text-input"
+              placeholder="Type exact student profile name..."
+              minlength="2"
+              maxlength="40"
+              required
+            />
+            <button id="btn-add-student" type="submit" class="btn btn--primary">Add Student</button>
+          </form>
+          <p class="field-hint">Tap any student to inspect their read-only timeline or adopt their study plan.</p>
+
+          <ul id="profile-students-list" class="students-card-list"></ul>
+        </section>
+      </div>
+
+      <!-- P3. RANKINGS (EXCLUSIVELY IN PROFILE SECTION) -->
+      <section class="surface-card" aria-labelledby="prof-lb-heading">
+        <div class="card-header">
+          <h2 id="prof-lb-heading" class="card-title">Rankings &amp; Progress Leaderboard</h2>
+          <span class="pill pill--subtle">Tap a student to inspect timeline</span>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Student</th>
+                <th>Exam</th>
+                <th>Completion %</th>
+                <th>Tasks Done</th>
+                <th>Productive Days</th>
+                <th>Study Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="profile-leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- P4. DAILY STUDY-TIME COMPARISON BAR GRAPH -->
+      <section class="surface-card study-graph-card" aria-labelledby="study-graph-heading">
+        <div class="card-header card-header--wrap">
+          <div>
+            <h2 id="study-graph-heading" class="card-title">Daily Study Time Comparison</h2>
+            <p class="card-subtitle">Active lecture &amp; notes study time over the last 14 days</p>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Chart time unit">
+            <button id="btn-graph-mins" type="button" class="seg-btn is-active">Minutes</button>
+            <button id="btn-graph-hours" type="button" class="seg-btn">Hours</button>
+          </div>
+        </div>
+
+        <div id="graph-legend" class="graph-legend" aria-label="Chart legend"></div>
+        <div id="study-graph-wrap" class="study-graph-wrap">
+          <canvas id="study-graph-canvas" class="study-graph-canvas" aria-label="Bar chart comparing daily study time"></canvas>
+          <div id="graph-tooltip" class="floating-popover is-hidden" role="tooltip"></div>
+        </div>
+      </section>
+
+      <!-- P5. ADMIN CONTROL PANEL (VISIBLE ONLY WHEN SIGNED IN AS VERIFIED ADMIN) -->
+      <section id="admin-panel-card" class="surface-card admin-panel-card is-hidden" aria-labelledby="admin-panel-heading">
+        <div class="card-header card-header--wrap">
+          <div>
+            <div class="card-title-group">
+              <h2 id="admin-panel-heading" class="card-title">Admin Profile Manager</h2>
+              <span class="pill pill--admin">Full Wipe Access</span>
+            </div>
+            <p class="card-subtitle">Permanently delete any student profile along with all their tasks, study logs, student links, and active sessions.</p>
+          </div>
+
+          <div class="card-actions">
+            <label class="sr-only" for="admin-search-input">Filter profiles</label>
+            <input
+              id="admin-search-input"
+              type="search"
+              class="text-input text-input--sm"
+              placeholder="Search profiles..."
+            />
+            <button id="btn-admin-refresh" type="button" class="btn btn--subtle btn--sm">Refresh</button>
+          </div>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Profile Name</th>
+                <th>Exam</th>
+                <th>Total Tasks</th>
+                <th>Study Time</th>
+                <th>Sessions</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-profiles-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       3. FLOATING HOVER POPOVER (HEATMAP DATE PREVIEW)
+       ====================================================================== -->
+  <div id="heatmap-hover-popover" class="floating-popover is-hidden" role="tooltip"></div>
+
+  <!-- ======================================================================
+       4. MODALS & SLIDE-OVER DRAWERS
+       ====================================================================== -->
+
+  <!-- M1. Read-Only Student Timeline & 1-Click Timeline Cloner -->
+  <div id="modal-student-timeline" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+    <div class="modal-dialog modal-dialog--wide">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <h2 id="student-modal-title" class="card-title">Student's Timeline</h2>
+          <span class="pill pill--readonly">Read-Only</span>
+        </div>
+        <button id="btn-close-student-modal" type="button" class="icon-close-btn" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="student-modal-summary">
+          <div class="student-stat-strip">
+            <span id="student-modal-exam" class="pill pill--subtle">NEET 2027</span>
+            <span id="student-modal-pct" class="pill pill--green">0% Complete</span>
+            <span id="student-modal-tasks-count" class="pill pill--subtle">0 / 0 tasks</span>
+          </div>
+
+          <div class="clone-controls">
+            <label class="checkbox-inline">
+              <input id="chk-clone-sync-dates" type="checkbox" checked />
+              <span>Also match start/end dates</span>
+            </label>
+            <button id="btn-clone-timeline" type="button" class="btn btn--primary btn--sm">
+              Use This Timeline
+            </button>
+          </div>
+        </div>
+
+        <div class="heatmap-scroll-wrap">
+          <div id="student-heatmap-root" class="heatmap-grid-root"></div>
+        </div>
+
+        <div class="student-day-viewer">
+          <h3 id="student-selected-date-title" class="day-editor-title">Select a date to view allotted tasks</h3>
+          <ul id="student-day-task-list" class="task-list task-list--readonly"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2. Quick Countdown Date & Time Picker Modal -->
+  <div id="modal-countdown" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="countdown-modal-title">
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 id="countdown-modal-title" class="card-title">Set Live Countdown Target</h2>
+        <button id="btn-close-countdown-modal" type="button" class="icon-close-btn" aria-label="Close modal">×</button>
+      </div>
+      <form id="quick-countdown-form" class="modal-body stacked-form" novalidate>
+        <div class="field-group">
+          <label for="quick-exam-input" class="field-label">Exam Name</label>
+          <input id="quick-exam-input" type="text" class="text-input" maxlength="60" required />
+        </div>
+        <div class="field-group">
+          <label for="quick-target-datetime" class="field-label">Countdown Ends At (Date &amp; Time)</label>
+          <input id="quick-target-datetime" type="datetime-local" class="text-input" required />
+          <p class="field-hint">Runs live against the synchronized network clock.</p>
+        </div>
+        <div class="modal-footer-actions">
+          <button id="btn-cancel-countdown-modal" type="button" class="btn btn--ghost">Cancel</button>
+          <button type="submit" class="btn btn--primary">Start Countdown</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- M3. Admin Permanent Profile Wipeout Confirmation Modal -->
+  <div id="modal-admin-wipe" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="admin-wipe-title">
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 id="admin-wipe-title" class="card-title">Confirm Complete Profile Wipeout</h2>
+        <button id="btn-close-admin-wipe" type="button" class="icon-close-btn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body stacked-form">
+        <div class="alert-banner alert-banner--error">
+          This permanently deletes <strong id="admin-wipe-target-name">Profile</strong> and erases all of their tasks, archived history, study logs, student links, and Study Sessions. This action cannot be undone.
+        </div>
+        <div class="field-group">
+          <label for="admin-wipe-confirm-input" class="field-label">Type the exact profile name to confirm</label>
+          <input
+            id="admin-wipe-confirm-input"
+            type="text"
+            class="text-input"
+            placeholder="Type exact profile name..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="modal-footer-actions">
+          <button id="btn-cancel-admin-wipe" type="button" class="btn btn--ghost">Cancel</button>
+          <button id="btn-confirm-admin-wipe" type="button" class="btn btn--danger" disabled>
+            Delete Profile Permanently
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D1. Discreet E2EE Doubt Queue Slide-Over Drawer -->
+  <div id="drawer-doubt-queue" class="drawer-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="doubt-drawer-title">
+    <aside class="drawer-panel">
+      <div class="modal-header">
+        <div>
+          <div class="card-title-group">
+            <h2 id="doubt-drawer-title" class="card-title">Session Doubt Queue</h2>
+            <span id="doubt-queue-e2ee-pill" class="pill pill--e2ee">🔒 E2EE</span>
+          </div>
+          <p class="card-subtitle">Replies are encrypted end-to-end and appear strictly as <strong>AI Assistant</strong>.</p>
+        </div>
+        <button id="btn-close-doubt-drawer" type="button" class="icon-close-btn" aria-label="Close drawer">×</button>
+      </div>
+      <div id="doubt-queue-list" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Global Toast Notification Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Entrypoint (Strict ES Module — Zero Inline Script) -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+/* ============================================================================
+ * NEET RANKER v2 — Light Theme Design Tokens & Base Typography
+ * ============================================================================ */
+
+:root {
+  /* Core Light Surfaces */
+  --bg-page: #F9F9F9;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F2F2;
+  --bg-subtle-hover: #E5E5E5;
+  --bg-elevated: #FFFFFF;
+  --bg-overlay: rgba(15, 15, 15, 0.52);
+
+  /* Borders */
+  --border-hairline: #E5E5E5;
+  --border-strong: #CCCCCC;
+  --border-focus: #065FD4;
+
+  /* Typography Ink */
+  --ink-primary: #0F0F0F;
+  --ink-secondary: #606060;
+  --ink-muted: #717171;
+  --ink-inverse: #FFFFFF;
+
+  /* Brand & Live Accents */
+  --brand-red: #FF0000;
+  --brand-red-dark: #CC0000;
+  --brand-red-soft: #FFF0F0;
+  --accent-blue: #065FD4;
+  --accent-blue-soft: #DEF1FF;
+
+  /* AI & E2EE Accents */
+  --ai-primary: #5B21B6;
+  --ai-soft: #F3EEFF;
+  --ai-border: #DDD6FE;
+  --e2ee-fg: #0F5132;
+  --e2ee-bg: #E6F4EA;
+  --e2ee-border: #B7E1C4;
+
+  /* Exact Contribution Heatmap Greens (Light Theme) */
+  --heat-blank: #EBEDF0;
+  --heat-blank-border: rgba(27, 31, 35, 0.06);
+  --heat-medium: #40C463;
+  --heat-high: #216E39;
+  --heat-selected-ring: #0F0F0F;
+
+  /* Semantic Status & Admin Danger Tokens */
+  --status-success: #137333;
+  --status-success-soft: #E6F4EA;
+  --status-warning: #B06000;
+  --status-warning-soft: #FEF7E0;
+  --status-error: #C5221F;
+  --status-error-soft: #FCE8E6;
+  --status-error-border: #F6AEA9;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 15, 15, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 15, 15, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 15, 15, 0.12);
+  --shadow-lg: 0 16px 40px rgba(15, 15, 15, 0.18);
+
+  /* Layout Metrics */
+  --topbar-height: 98px;
+  --rail-width: 340px;
+  --max-content-width: 1440px;
+
+  /* Motion */
+  --ease-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
+  --ease-med: 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0D0D0;
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A8A8;
+}
